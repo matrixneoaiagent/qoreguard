@@ -1,0 +1,12 @@
+node_modules/
+artifacts/
+cache/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+demo/receipts/*.json
+!demo/receipts/.gitkeep
+*.log
+.DS_Store

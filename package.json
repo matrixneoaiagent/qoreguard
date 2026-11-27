@@ -1,0 +1,45 @@
+{
+  "name": "qoreguard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QoreGuard: a post-quantum AI agent with on-chain spending limits and authenticated owner messaging on QoreChain.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "hardhat compile && tsc --noEmit",
+    "compile": "hardhat compile",
+    "test": "npm run test:contract && npm run test:unit && npm run check:api",
+    "test:contract": "hardhat test test/policy.contract.test.ts",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "demo:local": "hardhat compile && hardhat run demo/local.ts",
+    "demo:testnet": "hardhat compile && tsx demo/testnet.ts",
+    "doctor": "tsx scripts/doctor.ts",
+    "check:api": "tsx scripts/check-sdk-api.ts",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run build && npm test && npm run demo:local"
+  },
+  "dependencies": {
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/pqc": "0.2.3",
+    "@qorechain/qoresign": "0.2.0",
+    "@qorechain/sdk": "0.14.0",
+    "dotenv": "16.4.7",
+    "viem": "2.38.5"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "@types/chai": "4.3.20",
+    "@types/mocha": "10.0.10",
+    "@types/node": "22.10.2",
+    "chai": "4.5.0",
+    "ethers": "6.13.4",
+    "hardhat": "2.26.3",
+    "ts-node": "10.9.2",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}
