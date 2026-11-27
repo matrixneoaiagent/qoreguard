@@ -1,3 +1,5 @@
+[![Built on QoreChain](https://build.qorechain.io/badge/qoreguard-2.svg)](https://build.qorechain.io/p/qoreguard-2)
+
 # QoreGuard
 
 **A post-quantum AI agent with enforced spending limits and authenticated owner messaging, built on QoreChain.**
