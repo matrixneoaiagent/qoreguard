@@ -77,7 +77,7 @@ async function main(): Promise<void> {
     console.log(`\nPrecompile list unreadable: ${error instanceof Error ? error.message : error}`);
   }
 
-  if (typeof ownerBalance === "bigint" && ownerBalance < 4_000_000n) {
+  if (typeof ownerBalance === "bigint" && ownerBalance < 8_000_000n) {
     console.log(`\nFUND THE OWNER from https://dashboard.qorechain.io/faucet (100 test QOR / 24h).`);
     process.exitCode = 1;
   }

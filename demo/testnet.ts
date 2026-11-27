@@ -48,9 +48,9 @@ async function main(): Promise<void> {
 
   const ownerBalance = await owner.nativeBalanceUqor();
   console.log(`Owner balance: ${Number(ownerBalance) / 1e6} QOR`);
-  if (ownerBalance < parseUnits("4", 6)) {
+  if (ownerBalance < parseUnits("8", 6)) {
     throw new Error(
-      `Owner ${owner.cosmos} has ${ownerBalance} uqor. Fund it from https://dashboard.qorechain.io/faucet (100 test QOR / 24h) and rerun.`
+      `Owner ${owner.cosmos} has ${ownerBalance} uqor. Fund it from https://dashboard.qorechain.io/faucet (100 test QOR / 24h) and rerun; the demo funds the policy with 5 QOR and sends the agent 1 QOR, plus fees.`
     );
   }
 
