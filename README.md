@@ -26,6 +26,8 @@ QoreGuard gives an autonomous agent a scoped on-chain budget instead of a privat
 
 Full receipts: `demo/receipts/testnet-1795808336544.json`.
 
+Explorer (unified account): https://explore.qore.network/address/0x1f629820fed78b34e8ff4976a028430059e37874 — the native explorer does not index EVM-lane tx hashes; verify them with `eth_getTransactionReceipt` on https://evm-testnet.qore.host.
+
 ## The problem
 
 An AI agent with a wallet key is one prompt injection away from draining the wallet. Spending limits written in the agent's prompt or source code are not a security boundary: the same model that can be injected can also be talked out of its own rules. Classical ECDSA keys are also forgeable by a future quantum computer, so "the agent has its own key" is not a durable answer.

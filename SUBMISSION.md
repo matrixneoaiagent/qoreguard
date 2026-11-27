@@ -151,3 +151,22 @@ magick assets/cover.svg -resize 1600x900 assets/cover.png
 ## 10. Judge-facing summary (one paragraph)
 
 QoreGuard is a complete, testnet-demonstrable answer to the hardest part of the AI-agent track: giving an agent enough authority to be useful without giving it enough to be dangerous. The owner's intent is post-quantum signed, the agent's authority is a scoped EVM window, the budget is a Solidity account with per-tx/daily/count/target/duration limits and a kill switch, and the contract verifies the owner's ML-DSA-87 signature itself on QoreChain testnet. The repository includes a no-testnet dry-run with the real contract, 40 tests, a pinned-API gate, JSON receipts, a cover image and a 3-minute video plan.
+
+## Verify on-chain (EVM lane)
+
+The QoreChain block explorer (https://explore.qore.network) indexes the native
+lane; the policy and its transactions live on the EVM lane (chain 9800), so the
+explorer's `/tx/` pages do not list them. Use either of these instead:
+
+- **Policy account (unified address, explorer):**
+  https://explore.qore.network/address/0x1f629820fed78b34e8ff4976a028430059e37874
+- **RPC receipt for any hash above** (no auth):
+
+```bash
+curl -s -X POST https://evm-testnet.qore.host -H 'Content-Type: application/json' \
+  --data '{"jsonrpc":"2.0","id":1,"method":"eth_getTransactionReceipt","params":["0x7fc1c8311a15de49328cf3dd7d4fb7dd9fbe91287ca59cba0a1009af6b7b0d47"]}'
+```
+
+`result.contractAddress` is the policy; `status` is `0x1`. The same call works
+for the spend, pause and kill hashes in the table above. The full receipt log
+is committed at `demo/receipts/testnet-1795808336544.json`.
