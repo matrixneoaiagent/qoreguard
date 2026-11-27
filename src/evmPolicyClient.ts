@@ -240,7 +240,7 @@ export class EvmPolicyClient implements PolicyClient {
       to: this.policyAddress,
       chainId: this.chainId,
       policy: this.policyAddress,
-      explorerUrl: `${EXPLORER_BASE}/tx/${hash}`,
+      explorerUrl: this.mode === "testnet" ? `${EXPLORER_BASE}/tx/${hash}` : undefined,
       timestamp: new Date().toISOString(),
       details: { amountWei: amountWei.toString() }
     };
@@ -301,7 +301,7 @@ export class EvmPolicyClient implements PolicyClient {
       to: this.policyAddress,
       chainId: this.chainId,
       policy: this.policyAddress,
-      explorerUrl: `${EXPLORER_BASE}/tx/${hash}`,
+      explorerUrl: this.mode === "testnet" ? `${EXPLORER_BASE}/tx/${hash}` : undefined,
       timestamp: new Date().toISOString(),
       details
     };
