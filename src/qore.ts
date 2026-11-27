@@ -173,7 +173,24 @@ export class QoreAccount {
     });
 
     const result = await this.broadcast([register], FEE.register, "classical", "qoreguard: register ML-DSA-87 key");
-    return { alreadyRegistered: false, txHash: result.txHash };
+
+    // The transaction is included, but the REST read can lag by a block.
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      const after = await this.pqcStatus();
+      if (after.registered) {
+        const registered = pqcStatusPublicKey(after);
+        if (!registered) throw new Error("registration landed but the node returned no key");
+        if (bytesToHex(registered) !== this.pqPublicKeyHex) {
+          throw new Error("registration landed but the chain holds a different key");
+        }
+        if (after.possessionProven === false) {
+          throw new Error("registration landed without a proof of possession");
+        }
+        return { alreadyRegistered: false, txHash: result.txHash };
+      }
+      await sleep(1000);
+    }
+    throw new Error(`registration ${result.txHash} was included but the key is not readable after 30s`);
   }
 
   /** Open (or replace) the account's EVM authorization window, hybrid-signed. */
@@ -279,6 +296,10 @@ export class QoreAccount {
       explorerUrl: `https://explore.qore.network/tx/${result.transactionHash}`
     };
   }
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export function envMnemonic(name: string): string {
