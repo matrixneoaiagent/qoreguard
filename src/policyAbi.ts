@@ -1,0 +1,57 @@
+import { parseAbi } from "viem";
+
+/**
+ * Human-readable ABI for QoreGuardPolicy. It is validated against the compiled
+ * artifact in `test/policy.contract.test.ts` (every function and event must
+ * exist in the artifact), so it cannot silently drift from the Solidity source.
+ */
+export const QOREGUARD_POLICY_ABI = parseAbi([
+  "function owner() view returns (address)",
+  "function agent() view returns (address)",
+  "function paused() view returns (bool)",
+  "function killed() view returns (bool)",
+  "function expiresAt() view returns (uint64)",
+  "function perTxCap() view returns (uint256)",
+  "function dailyCap() view returns (uint256)",
+  "function maxTxsPerDay() view returns (uint32)",
+  "function dayStart() view returns (uint256)",
+  "function spentToday() view returns (uint256)",
+  "function txsToday() view returns (uint32)",
+  "function spendCount() view returns (uint256)",
+  "function totalSpent() view returns (uint256)",
+  "function allowedRecipient(address) view returns (bool)",
+  "function instructionUsed(bytes32) view returns (bool)",
+  "function requireOnChainPqc() view returns (bool)",
+  "function pqcVerify() view returns (address)",
+  "function pqcKeyStatus() view returns (address)",
+  "function INSTRUCTION_DOMAIN() view returns (bytes32)",
+  "function checkSpend(address to, uint256 amount, bytes32 taskId, bytes32 instructionHash, bytes ownerPqSignature) view returns (bool ok, string reason)",
+  "function spend(address to, uint256 amount, bytes32 taskId, bytes32 instructionHash, bytes ownerPqSignature)",
+  "function instructionDigest(address to, uint256 amount, bytes32 taskId, bytes32 instructionHash) view returns (bytes32)",
+  "function ownerPqcReady() view returns (bool)",
+  "function remainingToday() view returns (uint256 value, uint32 txs)",
+  "function balance() view returns (uint256)",
+  "function version() pure returns (string)",
+  "function fund() payable",
+  "function withdraw(address to, uint256 amount)",
+  "function pause()",
+  "function resume()",
+  "function kill()",
+  "function setAllowedRecipient(address recipient, bool allowed)",
+  "function setPolicy(address newAgent, uint64 newExpiresAt, uint256 newPerTxCap, uint256 newDailyCap, uint32 newMaxTxsPerDay)",
+  "event Funded(address indexed from, uint256 amount, uint256 balance)",
+  "event AgentConfigured(address indexed agent, uint256 perTxCap, uint256 dailyCap, uint32 maxTxsPerDay, uint64 expiresAt)",
+  "event RecipientAllowed(address indexed recipient, bool allowed)",
+  "event SpendExecuted(bytes32 indexed taskId, bytes32 indexed instructionHash, address indexed to, uint256 amount, uint256 spentToday, uint32 txCountToday, uint256 spendCount, bool pqcVerifiedOnChain)",
+  "event Paused(address indexed by)",
+  "event Resumed(address indexed by)",
+  "event Killed(address indexed by)",
+  "event Withdrawn(address indexed to, uint256 amount)",
+  "error NotOwner()",
+  "error NotAgent()",
+  "error ZeroAddress()",
+  "error InvalidPolicy(string reason)",
+  "error PolicyViolation(string reason)",
+  "error TransferFailed()",
+  "error ReentrantCall()"
+] as const);
