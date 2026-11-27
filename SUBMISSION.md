@@ -1,0 +1,153 @@
+# SUBMISSION.md — QoreGuard
+
+Copy/paste fields for the Build Before Q-Day project form. Replace every `<…>` placeholder after the testnet run. Nothing here is a fabricated address or transaction.
+
+**Deadline:** 2026-12-02 23:59 UTC · **Winners:** 2026-12-16 · **Payout:** stablecoin, 2026-12-17 → 22.
+
+---
+
+## 1. Project identity
+
+| Field | Value |
+|---|---|
+| Project name | **QoreGuard** |
+| Tagline | A post-quantum AI agent with enforced spending limits and authenticated owner messaging |
+| Category | **Post-Quantum AI Agents** (team size 1–4; this submission is solo) |
+| Team size | 1 |
+| Team members | `<GITHUB_HANDLE>` (registered individually with GitHub, X and QoreX testnet) |
+| Repository | `https://github.com/<ORG_OR_USER>/qoreguard` (public, MIT) |
+| Licence | MIT (`LICENSE`) |
+| README | `README.md` |
+| AI-native option | **Tick** (this submission includes `AI_USAGE.md`) |
+| Special awards to enter | **Best AI-Native Build**, **Top-Quality** (only if no other prize), **People's Choice** |
+
+---
+
+## 2. Short description (for the project card)
+
+> QoreGuard is a post-quantum AI agent that can pay bills but cannot drain a wallet. The owner signs each intent with secp256k1 + ML-DSA-87; a Solidity policy account enforces per-transaction, daily, transaction-count, recipient, duration and pause/kill rules on QoreChain; and the agent's EVM key is confined to a scoped EVM window that can only call the policy. Every spend is replay-protected, emits an event, and is verified on chain with the `pqcVerify` precompile on testnet. Prompt injection can change what the agent wants; it cannot produce the owner's ML-DSA-87 signature or exceed the on-chain budget.
+
+---
+
+## 3. Description (long form, for the project page)
+
+**The problem.** Giving an autonomous agent a wallet key gives it unlimited authority. Spending limits written in a prompt, a system message or the agent's source code are not a security boundary: the same model that can be prompt-injected can be argued out of its own rules. A classical ECDSA key is also forgeable by a quantum computer, so "the agent has its own key" is not a durable answer.
+
+**The product.** QoreGuard separates three things that agent wallets usually conflate:
+
+1. **Custody.** The policy contract holds the budget. The agent holds no funds and no owner key. It is only an authorised caller.
+2. **Intent.** The owner signs a human-readable instruction with QoreSign's hybrid message signature: an ADR-36 secp256k1 signature **and** an ML-DSA-87 signature over canonical JSON. The instruction binds the chain, policy, agent, recipient, amount, task, issue time and expiry.
+3. **Enforcement.** The contract checks per-tx cap, daily cap, daily transaction count, allowlist, policy expiry, pause/kill, balance and replay. On QoreChain testnet it also reads the owner's registered ML-DSA-87 key with `pqcKeyStatus` and verifies a compact spend digest with `pqcVerify`. Every successful spend emits `SpendExecuted`.
+
+The agent runtime has no ambient authority. For a payment it must (a) verify the owner's hybrid signature against the owner's on-chain registered key, (b) verify the compact ML-DSA-87 signature over the exact spend digest, (c) pass the local policy mirror, and (d) pass the contract's `checkSpend` preview. Only then does it submit `spend`. Free-text task fields are ignored entirely.
+
+**QoreChain usage.** One unified eth-native account is the owner's `qor1…` and `0x…` address. Native transactions are signed with `EthNativeSigner` (secp256k1 + ML-DSA-87). The agent's EVM window is opened with `MsgOpenEVMWindow` and scoped with `allowedTargets = [policy]`, `maxTxs`, `maxValue` and `blocks`; a stolen agent key can only call the policy contract inside those bounds. The deploy window is unscoped because a scoped window refuses contract creation; the owner immediately replaces it with a policy-scoped window.
+
+**What the demo shows.** Deploy → fund/arm → a valid payment succeeds → the same instruction is replayed and blocked → an over-cap payment is blocked locally and by `simulateContract` → the owner pauses and the agent is blocked → prompt injection, tampered amount and expired instruction are refused → the owner kills and the agent can never spend again. JSON receipts include tx hashes, blocks, addresses and the reason code.
+
+**Honest limits.** The contract is small and tested (10 contract + 30 unit tests), but not independently audited. The PQC precompiles are active on testnet and inactive on mainnet today; the contract has a `requireOnChainPqc=false` fallback that keeps every cap and the off-chain ML-DSA check but cannot re-verify the PQ layer on chain. QoreGuard constrains the agent, not a malicious owner. Testnet only.
+
+---
+
+## 4. How it's made (for the project page)
+
+> QoreGuard is a Solidity policy account plus a TypeScript agent runtime built with the official QoreChain SDK. The owner derives a unified eth-native account with `deriveUnifiedAccount`; the agent derives its own account. The owner registers an ML-DSA-87 key with `MsgRegisterPQCKeyV2` and a proof of possession, then opens a scoped EVM window with `openEvmWindowMsg`. The policy contract is deployed with Hardhat/solc and called with viem. Owner instructions are canonical JSON signed with QoreSign's `signMessage` (ADR-36 + ML-DSA-87) and a compact `pqSign` digest; the agent verifies both, mirrors the policy locally, previews `checkSpend` with `eth_call`, and submits `spend`. The contract verifies the compact digest with the `pqcVerify` precompile and the owner key with `pqcKeyStatus`. The local dry-run deploys the real contract to an in-process EVM; the testnet runner repeats the same scenario on `qorechain-diana`. Tests cover caps, allowlist, expiry, pause/kill, replay, tampering, unsigned instructions and real hybrid signatures verified offline with `verifyHybridTx`. The full AI-assisted workflow is in `AI_USAGE.md`.
+
+---
+
+## 5. Kits and network features (tick only what is in the code)
+
+- [x] `@qorechain/sdk` 0.14.0 — unified accounts, hybrid Native transactions, `openEvmWindowMsg`, `fetchEvmWindow`, `buildRegisterPqcKeyMsg`
+- [x] `@qorechain/qoresign` 0.2.0 — `signMessage` / `verifyMessage`, `pqSign`, `pqVerify`, `verifyHybridTx`
+- [x] `@qorechain/pqc` 0.2.3 — ML-DSA-87 primitives under QoreSign
+- [x] `@qorechain/evm` 0.14.0 — `qorechainTestnet` chain definition, precompile addresses
+- [x] QoreChain testnet `qorechain-diana`, EVM chain id `9800`
+- [x] Hybrid secp256k1 + ML-DSA-87 Native signing
+- [x] Scoped EVM authorization window (`allowedTargets`, `maxTxs`, `maxValue`, `blocks`)
+- [x] `pqcVerify` / `pqcKeyStatus` precompiles
+- [ ] QoreX wallet integration (not used; the owner is a script-held testnet key)
+- [ ] QoreSeal / ML-KEM (not used)
+- [ ] Cross-VM bridge (not used)
+- [ ] `create-qorechain-dapp` scaffold (not used; tree is original)
+
+---
+
+## 6. Testnet addresses (fill after `npm run demo:testnet`)
+
+The site requires at least one `qor1…` address. Provide all of these for transparency.
+
+| Item | Value |
+|---|---|
+| Chain id / EVM chain id | `qorechain-diana` / `9800` |
+| Owner `qor1…` | `<QORE_OWNER_QOR1>` |
+| Owner `0x…` | `<QORE_OWNER_EVM>` |
+| Agent `qor1…` | `<QORE_AGENT_QOR1>` |
+| Agent `0x…` | `<QORE_AGENT_EVM>` |
+| Policy contract `0x…` | `<QORE_POLICY_ADDRESS>` |
+| Deploy tx | `<DEPLOY_TX_HASH>` |
+| Valid spend tx | `<VALID_SPEND_TX_HASH>` |
+| Over-cap blocked (no tx; simulation) | `<SIMULATION_EVIDENCE_OR_NOTE>` |
+| Pause tx | `<PAUSE_TX_HASH>` |
+| Kill tx | `<KILL_TX_HASH>` |
+| Owner PQC registration tx | `<OWNER_PQC_TX_HASH>` |
+| Agent PQC registration tx | `<AGENT_PQC_TX_HASH>` |
+| Owner scoped window tx | `<OWNER_WINDOW_TX_HASH>` |
+| Agent scoped window tx | `<AGENT_WINDOW_TX_HASH>` |
+| Receipt log | `demo/receipts/testnet-<timestamp>.json` |
+
+Explorer: <https://explore.qore.network> (switch to **Testnet**).
+
+---
+
+## 7. Featured image
+
+| Field | Value |
+|---|---|
+| File | `assets/cover.png` |
+| Source | `assets/cover.svg` |
+| Format | PNG, sRGB |
+| Size | **1600 × 900** (16:9; site minimum 1200 × 675) |
+| File size | 182 KB (site maximum 5 MB) |
+| Alt text | "QoreGuard: owner signs with secp256k1 + ML-DSA-87, agent verifies and proposes, policy contract enforces per-tx/daily/target/expiry limits, QoreChain scoped EVM window" |
+| Text on image | QoreGuard · Build Before Q-Day · Post-Quantum AI Agents · prompt injection cannot move funds outside policy |
+
+Regenerate the PNG from the SVG with:
+
+```bash
+magick assets/cover.svg -resize 1600x900 assets/cover.png
+```
+
+---
+
+## 8. Video
+
+| Field | Value |
+|---|---|
+| Length | ≤ 3:00 (target 2:55) |
+| URL | `<YOUTUBE_OR_LOOM_URL>` |
+| Shot list | `VIDEO_SHOTLIST.md` |
+| Shows | deploy, fund/arm, valid spend, over-cap block, pause block, kill block, prompt-injection/tamper refusal, scoped window + `pqcVerifiedOnChain=true` |
+| No secrets | The video must not show `.env`, mnemonics, private keys or QR codes |
+
+---
+
+## 9. Submission checklist
+
+- [ ] GitHub repository is public and contains `LICENSE` (MIT), `README.md`, `AI_USAGE.md`, `SUBMISSION.md`, `VIDEO_SHOTLIST.md`, `contracts/`, `src/`, `demo/`, `test/`
+- [ ] `npm ci && npm run verify` passes from a clean clone
+- [ ] `npm run demo:testnet` completed on `qorechain-diana`; receipts saved
+- [ ] At least one `qor1…` testnet address added to the project form
+- [ ] Featured image uploaded (1600×900 PNG, 182 KB)
+- [ ] Video uploaded (≤ 3:00) and URL added
+- [ ] Category **Post-Quantum AI Agents** selected
+- [ ] **AI-native** option ticked; `AI_USAGE.md` present
+- [ ] Kits ticked match the repository (SDK, QoreSign, PQC, EVM)
+- [ ] Every team member registered individually (solo: one registration)
+- [ ] No private keys, seed phrases, `.env` files or receipts containing secrets committed
+- [ ] Commit history shows work during the fest window (2026-11-04 → 2026-12-02)
+
+---
+
+## 10. Judge-facing summary (one paragraph)
+
+QoreGuard is a complete, testnet-demonstrable answer to the hardest part of the AI-agent track: giving an agent enough authority to be useful without giving it enough to be dangerous. The owner's intent is post-quantum signed, the agent's authority is a scoped EVM window, the budget is a Solidity account with per-tx/daily/count/target/duration limits and a kill switch, and the contract verifies the owner's ML-DSA-87 signature itself on QoreChain testnet. The repository includes a no-testnet dry-run with the real contract, 40 tests, a pinned-API gate, JSON receipts, a cover image and a 3-minute video plan.
