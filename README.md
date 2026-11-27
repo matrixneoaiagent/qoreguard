@@ -452,6 +452,8 @@ assets/
 4. **No independent audit.** The contract is intentionally small, but this is a hackathon build. Get an external review before mainnet.
 5. **No UI.** The demo is a CLI plus JSON receipts; the video shows the explorer. A dashboard can read the same `SpendExecuted` events.
 
+The exact published APIs, the one adapter and the docs URL that resolves each limitation are recorded in [`docs/SDK_NOTES.md`](docs/SDK_NOTES.md).
+
 ---
 
 ## Credits
