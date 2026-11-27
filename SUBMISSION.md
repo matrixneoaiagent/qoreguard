@@ -14,8 +14,8 @@ Copy/paste fields for the Build Before Q-Day project form. Replace every `<…>`
 | Tagline | A post-quantum AI agent with enforced spending limits and authenticated owner messaging |
 | Category | **Post-Quantum AI Agents** (team size 1–4; this submission is solo) |
 | Team size | 1 |
-| Team members | `<GITHUB_HANDLE>` (registered individually with GitHub, X and QoreX testnet) |
-| Repository | `https://github.com/<ORG_OR_USER>/qoreguard` (public, MIT) |
+| Team members | `matrixneoaiagent` (registered individually with GitHub, X and QoreX testnet) |
+| Repository | `https://github.com/matrixneoaiagent/qoreguard` (public, MIT) |
 | Licence | MIT (`LICENSE`) |
 | README | `README.md` |
 | AI-native option | **Tick** (this submission includes `AI_USAGE.md`) |
@@ -79,18 +79,18 @@ The site requires at least one `qor1…` address. Provide all of these for trans
 | Item | Value |
 |---|---|
 | Chain id / EVM chain id | `qorechain-diana` / `9800` |
-| Owner `qor1…` | `<QORE_OWNER_QOR1>` |
-| Owner `0x…` | `<QORE_OWNER_EVM>` |
-| Agent `qor1…` | `<QORE_AGENT_QOR1>` |
-| Agent `0x…` | `<QORE_AGENT_EVM>` |
-| Policy contract `0x…` | `<QORE_POLICY_ADDRESS>` |
-| Deploy tx | `<DEPLOY_TX_HASH>` |
-| Valid spend tx | `<VALID_SPEND_TX_HASH>` |
-| Over-cap blocked (no tx; simulation) | `<SIMULATION_EVIDENCE_OR_NOTE>` |
-| Pause tx | `<PAUSE_TX_HASH>` |
-| Kill tx | `<KILL_TX_HASH>` |
-| Owner PQC registration tx | `<OWNER_PQC_TX_HASH>` |
-| Agent PQC registration tx | `<AGENT_PQC_TX_HASH>` |
+| Owner `qor1…` | `qor1hz7le69n97vtnscerc2ujlm39nc7ertz5d2gkr` |
+| Owner `0x…` | `0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62` |
+| Agent `qor1…` | `qor180u79dwuxmcw0ymfddfa6pnq0gr2zltzhd7as5` |
+| Agent `0x…` | `0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62` |
+| Policy contract `0x…` | `0x1f629820fed78b34e8ff4976a028430059e37874` |
+| Deploy tx | `0x7fc1c8311a15de49328cf3dd7d4fb7dd9fbe91287ca59cba0a1009af6b7b0d47` |
+| Valid spend tx | `0xca9e1ebbabd367cdca267b52176159fb2d64bc51b894cd3edfee24d6b11b47c6` |
+| Over-cap blocked (no tx; simulation) | `blocked on chain simulation (PER_TX_CAP / PAUSED / KILLED), no tx` |
+| Pause tx | `0x376e71c553ccffe12abe6c571f8fe5ce738eacbb991604f4e918d8265477b0a9` |
+| Kill tx | `0x5b2a63245b2df0d837b92ae2c91ce89e53f904c307e37e4fac5ae273ffc3c2e3` |
+| Owner PQC registration tx | `already registered before this run (idempotent)` |
+| Agent PQC registration tx | `already registered before this run (idempotent)` |
 | Owner scoped window tx | `<OWNER_WINDOW_TX_HASH>` |
 | Agent scoped window tx | `<AGENT_WINDOW_TX_HASH>` |
 | Receipt log | `demo/receipts/testnet-<timestamp>.json` |

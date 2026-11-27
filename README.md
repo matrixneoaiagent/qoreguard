@@ -10,6 +10,20 @@ QoreGuard gives an autonomous agent a scoped on-chain budget instead of a privat
 
 ---
 
+## Live testnet deployment (2026-11-27)
+
+| Item | Value |
+|---|---|
+| Owner | `qor1hz7le69n97vtnscerc2ujlm39nc7ertz5d2gkr` / `0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62` |
+| Agent | `qor180u79dwuxmcw0ymfddfa6pnq0gr2zltzhd7as5` / `0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62` |
+| Policy | `0x1f629820fed78b34e8ff4976a028430059e37874` |
+| Deploy tx | `0x7fc1c8311a15de49328cf3dd7d4fb7dd9fbe91287ca59cba0a1009af6b7b0d47` |
+| Valid spend | `0xca9e1ebbabd367cdca267b52176159fb2d64bc51b894cd3edfee24d6b11b47c6` |
+| Pause | `0x376e71c553ccffe12abe6c571f8fe5ce738eacbb991604f4e918d8265477b0a9` |
+| Kill | `0x5b2a63245b2df0d837b92ae2c91ce89e53f904c307e37e4fac5ae273ffc3c2e3` |
+
+Full receipts: `demo/receipts/testnet-1795808336544.json`.
+
 ## The problem
 
 An AI agent with a wallet key is one prompt injection away from draining the wallet. Spending limits written in the agent's prompt or source code are not a security boundary: the same model that can be injected can also be talked out of its own rules. Classical ECDSA keys are also forgeable by a future quantum computer, so "the agent has its own key" is not a durable answer.
