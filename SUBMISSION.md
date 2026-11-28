@@ -129,11 +129,11 @@ magick assets/cover.svg -resize 1600x900 assets/cover.png
 
 | Field | Value |
 |---|---|
-| Length | 0:31 (limit 3:00) |
+| Length | 1:17 (limit 3:00) |
 | Player page | <https://matrixneoaiagent.github.io/qoreguard/video.html> |
 | Direct file | <https://matrixneoaiagent.github.io/qoreguard/demo.mp4> |
 | Shot list | `VIDEO_SHOTLIST.md` |
-| Shows | the deployed policy, owner/agent addresses, the four testnet transactions, and what the run proved (spend ✓, over-cap ✗, paused ✗, killed ✗) |
+| Shows | a real local run of the 8-step scenario (deploy, fund, valid spend, replay/over-cap/paused/killed blocks, refusals), then the live testnet evidence page with the four transactions and `pqcVerifiedOnChain=true` |
 | No secrets | The video does not show `.env`, mnemonics, private keys or QR codes |
 
 ---
@@ -145,7 +145,7 @@ magick assets/cover.svg -resize 1600x900 assets/cover.png
 - [x] `npm run demo:testnet` completed on `qorechain-diana`; receipts committed
 - [x] Two `qor1…` testnet addresses added to the project form (owner + agent)
 - [x] Featured image uploaded (1600×900 PNG, 181 KB)
-- [x] Video uploaded (0:31, player page + MP4) and URL added
+- [x] Video uploaded (1:17, player page + MP4) and URL added
 - [x] Category **Post-Quantum AI Agents** selected
 - [x] **AI-native** option ticked; `AI_USAGE.md` present and verified
 - [x] Kits used match the repository (SDK, QoreSign, PQC, EVM); the site detects all three as Verified
@@ -162,7 +162,7 @@ checks and the jury see. The project page is live and editable until then.
 
 ## 10. Judge-facing summary (one paragraph)
 
-QoreGuard is a complete, testnet-demonstrable answer to the hardest part of the AI-agent track: giving an agent enough authority to be useful without giving it enough to be dangerous. The owner's intent is post-quantum signed, the agent's authority is a scoped EVM window, the budget is a Solidity account with per-tx/daily/count/target/duration limits and a kill switch, and the contract verifies the owner's ML-DSA-87 signature itself on QoreChain testnet. The repository includes a no-testnet dry-run with the real contract, 40 tests, a pinned-API gate, JSON receipts, a cover image and a 31-second demo video.
+QoreGuard is a complete, testnet-demonstrable answer to the hardest part of the AI-agent track: giving an agent enough authority to be useful without giving it enough to be dangerous. The owner's intent is post-quantum signed, the agent's authority is a scoped EVM window, the budget is a Solidity account with per-tx/daily/count/target/duration limits and a kill switch, and the contract verifies the owner's ML-DSA-87 signature itself on QoreChain testnet. The repository includes a no-testnet dry-run with the real contract, 40 tests, a pinned-API gate, JSON receipts, a cover image and a 1:17 demo video.
 
 ## Verify on-chain (EVM lane)
 
