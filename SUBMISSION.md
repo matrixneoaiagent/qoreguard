@@ -1,6 +1,8 @@
 # SUBMISSION.md — QoreGuard
 
-Copy/paste fields for the Build Before Q-Day project form. Replace every `<…>` placeholder after the testnet run. Nothing here is a fabricated address or transaction.
+Submission record for the Build Before Q-Day project form, as submitted on
+2026-11-27 and kept current until the deadline. Every address, hash and receipt
+below is real; nothing here is a placeholder.
 
 **Deadline:** 2026-12-02 23:59 UTC · **Winners:** 2026-12-16 · **Payout:** stablecoin, 2026-12-17 → 22.
 
@@ -72,9 +74,9 @@ The agent runtime has no ambient authority. For a payment it must (a) verify the
 
 ---
 
-## 6. Testnet addresses (fill after `npm run demo:testnet`)
+## 6. Testnet addresses (as submitted)
 
-The site requires at least one `qor1…` address. Provide all of these for transparency.
+The site requires at least one `qor1…` address; the form lists both project accounts.
 
 | Item | Value |
 |---|---|
@@ -89,13 +91,17 @@ The site requires at least one `qor1…` address. Provide all of these for trans
 | Over-cap blocked (no tx; simulation) | `blocked on chain simulation (PER_TX_CAP / PAUSED / KILLED), no tx` |
 | Pause tx | `0x376e71c553ccffe12abe6c571f8fe5ce738eacbb991604f4e918d8265477b0a9` |
 | Kill tx | `0x5b2a63245b2df0d837b92ae2c91ce89e53f904c307e37e4fac5ae273ffc3c2e3` |
-| Owner PQC registration tx | `already registered before this run (idempotent)` |
-| Agent PQC registration tx | `already registered before this run (idempotent)` |
-| Owner scoped window tx | `<OWNER_WINDOW_TX_HASH>` |
-| Agent scoped window tx | `<AGENT_WINDOW_TX_HASH>` |
-| Receipt log | `demo/receipts/testnet-<timestamp>.json` |
+| Owner PQC registration | already registered before this run (idempotent) |
+| Agent PQC registration | already registered before this run (idempotent) |
+| Owner scoped window (native) | `A804A733EB57E969046F1030C920BCB77105FB6AF7F6D1652EABFC3C5660EEE9` |
+| Agent scoped window (native) | `1EE235F990FA523F5213AE949A30AA835FAFEAFB8CF9258B0367BC88E9E433C5` |
+| Agent gas send (native) | `D1BE966F32648938737905E0A66CB442FFFCB5D15BBA3F087512722CB4BF7E91` |
+| Receipt log | [`demo/receipts/testnet-1795808336544.json`](demo/receipts/testnet-1795808336544.json) |
 
-Explorer: <https://explore.qore.network> (switch to **Testnet**).
+Explorer: <https://explore.qore.network> (switch to **Testnet**; the site opens on Mainnet). The
+native `MsgOpenEVMWindow` transactions above are indexed there. EVM-lane hashes are
+verified with `eth_getTransactionReceipt` on <https://evm-testnet.qore.host>, or on the
+[evidence page](https://matrixneoaiagent.github.io/qoreguard/).
 
 ---
 
@@ -107,7 +113,7 @@ Explorer: <https://explore.qore.network> (switch to **Testnet**).
 | Source | `assets/cover.svg` |
 | Format | PNG, sRGB |
 | Size | **1600 × 900** (16:9; site minimum 1200 × 675) |
-| File size | 182 KB (site maximum 5 MB) |
+| File size | 185,815 bytes (181 KB; site maximum 5 MB) |
 | Alt text | "QoreGuard: owner signs with secp256k1 + ML-DSA-87, agent verifies and proposes, policy contract enforces per-tx/daily/target/expiry limits, QoreChain scoped EVM window" |
 | Text on image | QoreGuard · Build Before Q-Day · Post-Quantum AI Agents · prompt injection cannot move funds outside policy |
 
@@ -123,41 +129,50 @@ magick assets/cover.svg -resize 1600x900 assets/cover.png
 
 | Field | Value |
 |---|---|
-| Length | ≤ 3:00 (target 2:55) |
-| URL | `<YOUTUBE_OR_LOOM_URL>` |
+| Length | 0:31 (limit 3:00) |
+| Player page | <https://matrixneoaiagent.github.io/qoreguard/video.html> |
+| Direct file | <https://matrixneoaiagent.github.io/qoreguard/demo.mp4> |
 | Shot list | `VIDEO_SHOTLIST.md` |
-| Shows | deploy, fund/arm, valid spend, over-cap block, pause block, kill block, prompt-injection/tamper refusal, scoped window + `pqcVerifiedOnChain=true` |
-| No secrets | The video must not show `.env`, mnemonics, private keys or QR codes |
+| Shows | the deployed policy, owner/agent addresses, the four testnet transactions, and what the run proved (spend ✓, over-cap ✗, paused ✗, killed ✗) |
+| No secrets | The video does not show `.env`, mnemonics, private keys or QR codes |
 
 ---
 
 ## 9. Submission checklist
 
-- [ ] GitHub repository is public and contains `LICENSE` (MIT), `README.md`, `AI_USAGE.md`, `SUBMISSION.md`, `VIDEO_SHOTLIST.md`, `contracts/`, `src/`, `demo/`, `test/`
-- [ ] `npm ci && npm run verify` passes from a clean clone
-- [ ] `npm run demo:testnet` completed on `qorechain-diana`; receipts saved
-- [ ] At least one `qor1…` testnet address added to the project form
-- [ ] Featured image uploaded (1600×900 PNG, 182 KB)
-- [ ] Video uploaded (≤ 3:00) and URL added
-- [ ] Category **Post-Quantum AI Agents** selected
-- [ ] **AI-native** option ticked; `AI_USAGE.md` present
-- [ ] Kits ticked match the repository (SDK, QoreSign, PQC, EVM)
-- [ ] Every team member registered individually (solo: one registration)
-- [ ] No private keys, seed phrases, `.env` files or receipts containing secrets committed
-- [ ] Commit history shows work during the fest window (2026-11-04 → 2026-12-02)
+- [x] GitHub repository is public and contains `LICENSE` (MIT), `README.md`, `AI_USAGE.md`, `SUBMISSION.md`, `VIDEO_SHOTLIST.md`, `contracts/`, `src/`, `demo/`, `test/`
+- [x] `npm ci && npm run verify` passes from a clean clone (CI: <https://github.com/matrixneoaiagent/qoreguard/actions>)
+- [x] `npm run demo:testnet` completed on `qorechain-diana`; receipts committed
+- [x] Two `qor1…` testnet addresses added to the project form (owner + agent)
+- [x] Featured image uploaded (1600×900 PNG, 181 KB)
+- [x] Video uploaded (0:31, player page + MP4) and URL added
+- [x] Category **Post-Quantum AI Agents** selected
+- [x] **AI-native** option ticked; `AI_USAGE.md` present and verified
+- [x] Kits used match the repository (SDK, QoreSign, PQC, EVM); the site detects all three as Verified
+- [x] Every team member registered individually (solo: one registration, 4/4 steps done)
+- [x] No private keys, seed phrases, `.env` files or receipts containing secrets committed
+- [x] Commit history shows work during the fest window (2026-11-04 → 2026-12-02)
+- [x] Ship Weeks badges earned: First hybrid transaction, First contract with a PQC check
+
+**Submission mechanics.** Build Before Q-Day has no separate “submit” button: at
+2026-12-02 23:59 UTC the project becomes read-only and that version is what the
+checks and the jury see. The project page is live and editable until then.
 
 ---
 
 ## 10. Judge-facing summary (one paragraph)
 
-QoreGuard is a complete, testnet-demonstrable answer to the hardest part of the AI-agent track: giving an agent enough authority to be useful without giving it enough to be dangerous. The owner's intent is post-quantum signed, the agent's authority is a scoped EVM window, the budget is a Solidity account with per-tx/daily/count/target/duration limits and a kill switch, and the contract verifies the owner's ML-DSA-87 signature itself on QoreChain testnet. The repository includes a no-testnet dry-run with the real contract, 40 tests, a pinned-API gate, JSON receipts, a cover image and a 3-minute video plan.
+QoreGuard is a complete, testnet-demonstrable answer to the hardest part of the AI-agent track: giving an agent enough authority to be useful without giving it enough to be dangerous. The owner's intent is post-quantum signed, the agent's authority is a scoped EVM window, the budget is a Solidity account with per-tx/daily/count/target/duration limits and a kill switch, and the contract verifies the owner's ML-DSA-87 signature itself on QoreChain testnet. The repository includes a no-testnet dry-run with the real contract, 40 tests, a pinned-API gate, JSON receipts, a cover image and a 31-second demo video.
 
 ## Verify on-chain (EVM lane)
 
 The QoreChain block explorer (https://explore.qore.network) indexes the native
-lane; the policy and its transactions live on the EVM lane (chain 9800), so the
-explorer's `/tx/` pages do not list them. Use either of these instead:
+lane; the policy and its EVM transactions live on the EVM lane (chain 9800), so the
+explorer's `/tx/` pages do not list them. **The explorer also opens on Mainnet —
+press “Testnet” in its header first.** Use one of these instead:
 
+- **Evidence page (does the checks in your browser):**
+  <https://matrixneoaiagent.github.io/qoreguard/>
 - **Policy account (unified address, explorer):**
   https://explore.qore.network/address/0x1f629820fed78b34e8ff4976a028430059e37874
 - **RPC receipt for any hash above** (no auth):

@@ -1,0 +1,394 @@
+{
+  "schema": "qoreguard/demo-summary/v1",
+  "scenario": "qorechain-testnet",
+  "network": "testnet",
+  "startedAt": "2026-11-27T19:38:20.320Z",
+  "finishedAt": "2026-11-27T19:38:56.545Z",
+  "counts": {
+    "success": 14,
+    "blocked": 4,
+    "refused": 3
+  },
+  "receipts": [
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "pqc_already_registered",
+      "mode": "testnet",
+      "status": "success",
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "chainId": "qorechain-diana",
+      "timestamp": "2026-11-27T19:38:20.446Z",
+      "details": {
+        "account": "qor1hz7le69n97vtnscerc2ujlm39nc7ertz5d2gkr",
+        "evmAddress": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+        "pqPublicKeyHex": "0x573205f273babdd98f17c9991044a936620f3f3dd6f2a35158e9825df6e33ec16919e332a23a4efc957c502440934a435679c70f7fbd026a2deb7638f6443a1de236dfced46f492ffa21c8d290f58f0cc372b0ce0feb5a0322916484735d2965086e516a33c3766f065482fa76b08ceeae036ec3c029c8e73240d82f06dd2df53da641adf0f364cf4acc481698866a05be047b18c0042c201e64825f64fc872ed147a19adba7a0dff287297f6e11b9d3b9104f2a26881b3f7f90aaa2bbd7a444892641df0a0c7ab29535b717445e08f5632477cd03cdba75bfa419091d8402aa614782d1d48adcfca823528e80fbe1e44b3835d34a43d0a0936d270509896d65f35ef32f23521e6fdc0036ade33896ffb325afe125a4f55a6e9451ff7d1563ccf292951c6894b552ce42656c82fd1a3177f9c98730e2877af2e7832c58ba65a75f2f185ba3d789048cbea85b5df7902db2908253e80c77413a3e0578d2580d61933abf8f6ff82c41b79e666e95f6a0ff61bf0f8e7f31eaef13b4ef1eda5b96a814cbcc4c0c151921bc9833e95999f5ac861c9d6fe7e57b8621e7d4e89550ac67cd17aa0ef6c217fe273ab6efd9cdf76d44c322a061f763c745915304071d6d3c82643a6f57fd3ae4780a86c1113e0081e6a03ff5359904c72b2f8f314d6087fd4211989cab0d8222aac9527ec9178f0355b44b7cab571259a6a34c3c2bd75f1c9773d9a9babae3f368c83c5c12bfb1248487ca11c7d88181473f5e773bfc3fda1002f706d7e89e660daf7e5013d3bcac8e48300227dd80103c1124b037350ab34905352977db55221442e4aa792b0af313ec1322b5c928c6ddb3037d00a69fac5b0c1c2af41a9c271351e3da04bb2661131136a4d967ba5595a1a505966b25989d4ebff0a8b85424253e8e31e9198dc8c127aa1b66343df4c7792c29eaa6d4228a1036c5e65c518c942ae17e9c015bc44efb03ffcda278b066aaa44927e5778fe0c19f4976e174c3a36012aab28efcc780ce8ac272f25f19cd5398f371391ec3a97204363a24615c8ccabb21b0bd9eab0e003ce8cfd01a6c111437d017842a990e2b8931a31019d8a19018e9faf6e8061904ba94ac911460eb909d87469339c89af04862605300c6d89d0bc44e2a5c5e9f333d960745d22edc7be724233f3eab27d2053d9de34d21a8d6a2b85196a3051d53eaadd95c7e8f567b6b64738259f037f4155aa0d1c4c906d0f7fc8e5aa78f712a3ec97b1ee6bd01314a8d4be6e5ab4b2c58d57cc8894077f745aa2a6206a457cd9642f40067df0c20999a14239af2746962070304fe3c153495a48998e29fe7c965399861eaaf4eb93575e17ef6cf63be8d5e8b2d66a4884eda350c9aa74df59397ffdad5b10bea76c9e66bc94fced9a2e4660c1a668ea8e410640d41c9bb644646f3dffe2ac4cf51c41ad86bb54fef64e28b9e7d631b1019706e1434c1df68fdc066f37ac523375df6065f6983a51dd035a5ab8ebe098f9015abc6c0b0347b1f10f0d8553e384deb3840e4ef21252642798cd0d6716ba3e61b41091319efaec9ff3862ae5b6c7c44085efabeebead4877509dd37d864f7ba8f7dfa8487c16c2bb44869d4faf76d65c4f4347e242ea07c62d3defcbe374091cd67291a3bcfcdcf082282bda0e5177d35e51d8cba828b301ab0c14c3f4484dfc210d920a3befcc68538784321e4f77d9a5d869ed053437b60d99f80c60b2d1295d9ec850f2bb2e6dd9f8e13125c327e6033da1b3987be971883eab3684648493c0b585189df12a23f56f1f381c5c96edbbd7f118d17e46bfa540864f0e5f8af3a36534ebbcf4769d175bc8492aa7a6107c819f3f6fe3044571162ae04d7e6f1bac4d934ca02bac32ae077dad5b01efd23a4b83adb77e68d93cb8b7ac10b7bc6d608d3e600df78b4298757d0c8427d634c29ac7be7163eb4471c442408810650f54d28db19ae368e550fb0ee806d3c41fa82dd0c1b1dbd8f380fde053ecb036bea06da59dc1f8e45e4af0588ac3b8cccf10f206c6f7cee2b8c999addd8a6fb0c6870bdc32d200eec970c0da6c2d9f4a82aefe318b451c62becfda9d53e9fd74377a5c54b259aabba1386d63b712ceb870a63fa524ce69ac48721cb17853627b26d8585159f81ae553b08e37e93506be103a9bcb9675c7ef89fa63b423365d1b47b2eaaa648e118bf9a2a1ea31601829ef816f4af4561264d214e4fdb324c794e6331f1645a6702ee921fa25e5bdc7ef58d82749a98ca9666ce61cb45c9cbfe3609d387bc72f12da6fffb5773a696d57997428fa4f88c68a69a5c23b10b4566be858439ea6dbc18781039a4af1822c8fc58bab9550ebec7ae2e3c2ab96c5e286ebaf81c45aedeff57e12d40cbdaf4cc192147c7cf67f1b509a342c30f2ed2704d602149bedea4c2169ab983b332905b1c4211cbeba83e5154157d65956253bb9ea2d926b31b11c691a48997f1b19cecc9587e6215b62818834145b28a937b644a079c1b5d138242a51bc4812c4b1662e76f7da1c17b7029ae958a22a836e3904dc69e3bb5e123a417753e662274fcf94462aaf4c2557e8ad3c96194fd45c7dc486286398089db6e8beea68934dedd4d85f92be80b54fb4ea3debc9b77dd84e206c423e5377ffbc55d793e38db9b7485164e3c6573107147e1f962420676b6f3204f8127b7fda480dd19c664182993379df08d0c0b9d16244fd43cde930810bf1e02d0ecc6bd8bdd20e54b1d3db2ba148f025f86b019630945f9e0bbd8a8ebac51764e1b2aeca2d284cc7f925dad3ed606411a7ed4933f9264d20c793943eed70631fb547a858c2dd8cf59dbfcf1b57e9c5671507721c5d1215d015ba482deb9e564576b1941e1038ecfe737e46ad27cbc38489ac841e1f377dad746ea8bf781665ff1499e21e82fca6339e5633ca22e32da40c29b67e6765b9fa532c908b50384e2715838c40cbe1019c45eba39424b700b8f2f60ce925427a04f4b047be428bfd53090d5cd5aeebb3ebadf22c1f82356cac60b60b6cf37f78fe34c7f982398caf2114eda79714550f2ba18577bf695e43524758269e74136f591e3e5741cc27fc796324b6000657aaf090cb0617bab534c57e0cafec4a308b162592a061bbeaee7935abb6f0a36c0b3f2d05341a40ca40117acdc856b0d81b383d161062850e130eb901a9238525adf5651e6b42475df3fbe8a86819bcf071ffb58a9a94c472140f16148ee75fe37726870cd9866885e0c94e0f7b849766583df6b9eac82bb7254dcfdc460d6cc72d0abb2ee858b4664cc72e019bf73bd2fdeec57cc8365cbe9c9aecf9899553f3f306944cfa1c9607a92dd61cacb464b631cf09f83a9fbafbc8fcee6ac9cd47420d000d8f7f34bd879738dcc0a16e1f21cf08e74ec67a56d5dc463b6ae500743fd7133e1ba1cf364886dc629808d8366583ea752310d4896bdffd3c0c54508cb0af75a595aef99efad2df1933d461acf186cab96412a362f07f70e98e3a4012293f647ab76a35195eea42648cddc485391aa1256434711ae9950679492af356298678f42360ab55a1dc3b5ea834ded66f0a0c9cac0639f0dae2d2c95bb4b12458dcb5b0001106fe13bfb7a58bdc486af0e64f2e0cfcb06d5103dbd2fed8208113f301cd6353d6c13e293eaff6e36f5",
+        "proofOfPossession": true
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "open_deploy_window",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "9E03E8D2F3AC1ACC841B6F0E089041AE7F18C95F4EEA30C19975D97A266F5B67",
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "chainId": "qorechain-diana",
+      "explorerUrl": "https://explore.qore.network/tx/9E03E8D2F3AC1ACC841B6F0E089041AE7F18C95F4EEA30C19975D97A266F5B67",
+      "timestamp": "2026-11-27T19:38:24.505Z"
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "deploy_policy",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "0x7fc1c8311a15de49328cf3dd7d4fb7dd9fbe91287ca59cba0a1009af6b7b0d47",
+      "blockNumber": 10867108,
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "to": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "explorerUrl": "https://explore.qore.network/tx/0x7fc1c8311a15de49328cf3dd7d4fb7dd9fbe91287ca59cba0a1009af6b7b0d47",
+      "timestamp": "2026-11-27T19:38:26.342Z",
+      "details": {
+        "owner": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+        "agent": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+        "vendor": "0x4c374a6Ba1e4484cbd3fBB0c2cDef2982c7DbB58",
+        "perTxCapWei": "1000000000000000000",
+        "dailyCapWei": "3000000000000000000",
+        "maxTxsPerDay": 5,
+        "expiresAt": "2026-12-04T19:38:24.000Z",
+        "requireOnChainPqc": true,
+        "pqcVerify": "0x0000000000000000000000000000000000000a01",
+        "pqcKeyStatus": "0x0000000000000000000000000000000000000a02"
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "open_owner_scoped_window",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "A804A733EB57E969046F1030C920BCB77105FB6AF7F6D1652EABFC3C5660EEE9",
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "chainId": "qorechain-diana",
+      "explorerUrl": "https://explore.qore.network/tx/A804A733EB57E969046F1030C920BCB77105FB6AF7F6D1652EABFC3C5660EEE9",
+      "timestamp": "2026-11-27T19:38:29.864Z"
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "allow_recipient",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "0x110142bc23c47a2325375f372e7ba668d0af15c9bc59debb0122e6b9e1e7861e",
+      "blockNumber": 10867112,
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "to": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "explorerUrl": "https://explore.qore.network/tx/0x110142bc23c47a2325375f372e7ba668d0af15c9bc59debb0122e6b9e1e7861e",
+      "timestamp": "2026-11-27T19:38:32.030Z"
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "fund_policy",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "0xc49973263d7fe6b5610d5ef70dc4c10bc4a40591374e6085cbcf05ad15c614b0",
+      "blockNumber": 10867113,
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "to": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "explorerUrl": "https://explore.qore.network/tx/0xc49973263d7fe6b5610d5ef70dc4c10bc4a40591374e6085cbcf05ad15c614b0",
+      "timestamp": "2026-11-27T19:38:33.537Z",
+      "details": {
+        "amountWei": "5000000000000000000"
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "fund_agent_gas",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "D1BE966F32648938737905E0A66CB442FFFCB5D15BBA3F087512722CB4BF7E91",
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "chainId": "qorechain-diana",
+      "explorerUrl": "https://explore.qore.network/tx/D1BE966F32648938737905E0A66CB442FFFCB5D15BBA3F087512722CB4BF7E91",
+      "timestamp": "2026-11-27T19:38:37.046Z"
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "pqc_already_registered",
+      "mode": "testnet",
+      "status": "success",
+      "from": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+      "chainId": "qorechain-diana",
+      "timestamp": "2026-11-27T19:38:37.200Z",
+      "details": {
+        "account": "qor180u79dwuxmcw0ymfddfa6pnq0gr2zltzhd7as5",
+        "pqPublicKeyHex": "0x304a81eb2a49e8efa1a2d17d3996b77a152ad1a61d5019436c390072496a4d9adb718a09af359150dcef704ea939aee6de32afde12ce7787dc5d8daa1500e6c6f7246473f44d07416311efe622b19fadc98ad2d1675390b97965e2743eb499080c427ef0ff0651dd00621b87218955cd9aaa17310324fc65f769240a04d34a6c907e0ad95ca1333f414ee8a1a193b3f5fa9820d7603ac0fc7d7eb0419ebf92e18e81fe6fc8df00c695423380d2dc9eac4cdc467400b70342d4d302f9dbd8ba8b1cd0726889fa34a9e3953c31f0123ffb558621d9f73718518e49a0b13bd89e6bc61b2df3abe214190225cbde3555a7b407e777aa52f674d83371cffb97f5a85ba3f4914d6a1f3a7b36279ac6ecb65caae7524781439de3e392fd4d018f1a5622424e6b1b8e8a018c8b008d68aaca619cdcaf98862e6006e8d340311fe5690f97a2ed0d12a26f31a18a214c6aa0e872b06406e58b5e3110f83a87151bcc5ea72a72591654986050aeb07499aa90a9a08abfdc20ddea3fe858f5cc45d7af8d2a8edcb7d1be691c81352e1cfbeff1e6fa7235dbaea10244c2993460d0a6ae8611aded4a9a87f79f7a1a94486eb4e02d731c26deca21844b98949eece355ba0c9aa947be36997377c97d1db0d10fa56e83ca2882ae3611874f54b4ae45624ef2181db66f63d6512e53c3ad01bec4ed8182a5c00fdf616430609662e997bf7698aa727a914d19a30c55c5baa021c04357e0f70d55e782afe42f30678249cc141593e11e356409da182eb686d6d0e372923d75527303300b27811184ce54dec46945c27ad556e9ed7b40e2f9c121776501a1d7805cd126545bb423ea020d7654e872a7ee22b209f1501998de2e32d48f0234d8eb431011c7d3d444b4d0bb29b51401c2399d6f3a8961f7de567e274caa56cd6e816c7c64fd055fc32f6a0a39e9a3ba7f98d4ea29e73fd8b5518f0fb99678a7e9c4ea0ebdeb94d6f2795aba82a337427f6ae8f3e0fe5c011315ffd16ecac75d84807ab326689609697ba3808e9824111b1de3bd26aa157e5678da63cbbec95d7e328c2f1900d19eb35ad9c5da696fc0035ad530a2061bc82bf8a7f24b32481c36e1e39385a2b21f07316ca6cbc408abbdbee307ed855f2d45b9a2d03f0969995b6339b40bb4bd8641e80cf6ef1689dcf4c5e4fe77c879792befa9cd61bda0be4ab2149739c03f7c92af965c82087699ebc84477d17d759f09b74c7eea678d44f9db0f733591742079a12dbc0b37671b9c409bfa6249aa9242009135af1f3200aa3b63b8e7be6af3db03b0561761ab1848c40458db4f9d02e4b0922bfd53ee6ce2ad9dca5c2b22b79cf9de6a6dfa00a1bccd24867bb72708ed7d57fa1f73232fef66866fba843bfd6a193ededaa6363ed12f35b8e2d0114ff2ae0f3c84e50b92b3d6afab9aacaceec8500cb93613b95813a26f7661e6ca17c49a4f474afa4f5ce9e51cac9e637a6ada5f26a9f99ba3be265553607bcf70a4d913dcd46df67f16f1d23f7a88def7ca2af59710b2b2345c1ad0c548309860619961395895d0939c52b2062f5c2003a2a22ea3d178a17eb78fc453503b8ed8a647d5f407dbdb81e207c77f55cf84fd80c9aefc43302982499337072b32c1b219841605add574a0f691a2d131042a9242aed77ef16672538cca2ab7f67709321ec0e95f3e403bd8a7a5a02c281d5d8d7093b512a7a4674cb2f5b1aa76c90a23e4565d132ca8a866293d8b38d2b8288dd76c238c41a018538d1bdd318a70bcd918c0044637a9109cb781640b5905d03cdd02a8cdadf7200a6fa653d9cc6c218735e2501115bd07aac5549b9ac7dd3d6b69cdd6c7e9da1f1e5b974493fef07753c45ab67fc8083eae4e93808adf652bc7e95ecfa943376a415bc53e04b422e6ecb296f5e88eadc1b87e9593379ca969d54616d60ba96dc46270a161efed9e514e9b2885c5107244fa1fbe8de9c46de6125f80e5eb074a8d12baebfe5211f7b9342236258cceb87e2023b182bd1478e5e0fb99d2ae2fe718a8054c0386b6452c0dd90308fab9ee9f0d0ea7520491fd2516a468cbf4444d580a5806953bdffab6b7bca3a5ac56882cc88c8c484c16fe28fed3579d0411f1de74029d32f01b443c9d2aa7a6b0763789264a275cbdee860fe43fd8620ee0eed0dbc07720a93e812c50c7f7e500cd8bfabd69f37b9d5a9ba824a9cc6c287d8172a25aee314ac5303f043be9b461e9dc9b5b56b2fb0edd46b662a8238437f87a58d655fd6b9e3389b9720a1830cbaae64c0faec2f9444005d581a6ce4730705e3e4894d2171a27ce548d4c8649f4607e7e7a16f4c23b703ce7477d18a2c7c166fe645e2e5ba74da2b03e19478416bb74f3abaa131592b38d594c5ff8c1618a3a371aa758ae23a43857c579aa8d9cb65bc753587b6c45b75855dd0bef505cbbcea40c7c7838b46c6876c34da6cce8240228a65cb39c70f102074a781e4fd427ca141e0f83e633d8ab231c1236891e8802b18f3bd600bcce1afbefd9ccb5c1e7ffea6f76dc63a06c139e1feacb7ec9e5b4f5760b277aeaa166ec5a2620f29941d4c36dc6eda789e23ef711f915d431957e9d7378071d1f31a8e258b8e2abcb08d1cb2e379ec421b6a276e0ac8359f959296c165e1c7a406d1d251d287034941a6fb295ca420317b0c28e50ff18e9b8b5b12dd875d9ba54413da4359d7f3fe992ab530ec332ae05da223d1e641bde10fff0613142583abd3dd2a7b9ae776cb5603271532c982433ec2ff09d950ea1802276251deedc5e61b234c866d77372004d07ee8be4c2272e7ee1a177ff687e83b8d93c5d2fe41f8fe10e2fa50850b94b8a5f87d388f23719f6a51c177b148211e6f4ad59a195dbd2b0e66eda32590165d1421f99645ad93058a89eb9f10a31850bd5a1107c98e568654166b89acc698b9d431905edf24450d2bf1f751c8c02d61d46988df4a2de131e64a1519cc3fac73cb074ba24e28917a3a26628ad7fc7cfcafce5b92d7bfe42e4f453e57b1d0c00a51be8c72f8adf2bdf6a50c6113d68641e80598e71fc585c5735a87865607b644a0c225d64b65af6435bb67b4a8b669946e4da31e0d5664b7e3ceb8053ba552d48e0f978fd0e356cddb5d6517a11e3c8301e49fdf654de0953886485c9a36f0a5cfa16f228953b29709111e67660d33f9847ed18c8a6631f84ccbaf276ecdd1437653cf6752181b2c2b5bd1948cf967e75739feb9e8baee4c48d0797d7f8c10d8ce7b450fd638c2ad82c89a380ab545e43e243ecbd3bd4b86a73cf1cd93090a37ab2758c95bd3fcaafa2c0c4f2eb6224b06d7da4ddcf824e92f56e4e1ac0f56b76e8d2ddd99cf7a655910173ab4fd935a41a9cfedc402f4d9c68d3bf5293fcf1e0d0be665ea2ffa3f6a8efdca81f776c7e91fcb4cebb6af1f3cc268e8b2865a76565b1a13e7f2f0b8fe1be69d22c3d279c3c4c7664764d90a207e48fb48a9c311a2a4ec4edf3877f14420133aa5fc7b3a0ef9ad416275a6c21e126f98d7f2b0487a909f8440e7d160f54723204db95765777abe9a48631b6693ff0e5cbac6dcd0954215a56eef09fdb72e41fd6c12962e89a52e23772f02719204a2f3451c253d2ea5ce3b03a893d8037ea2b73f162311498d6b6da9156898ea230b81aa291ad33e684db9f14",
+        "proofOfPossession": true
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "open_agent_scoped_window",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "1EE235F990FA523F5213AE949A30AA835FAFEAFB8CF9258B0367BC88E9E433C5",
+      "from": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+      "chainId": "qorechain-diana",
+      "explorerUrl": "https://explore.qore.network/tx/1EE235F990FA523F5213AE949A30AA835FAFEAFB8CF9258B0367BC88E9E433C5",
+      "timestamp": "2026-11-27T19:38:40.823Z"
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "fund_policy",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "0x4b61e4310e9ba4d8974f52e3a58cfa3c347c918265cdaf81f25d8f711c0067ce",
+      "blockNumber": 10867120,
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "to": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "explorerUrl": "https://explore.qore.network/tx/0x4b61e4310e9ba4d8974f52e3a58cfa3c347c918265cdaf81f25d8f711c0067ce",
+      "timestamp": "2026-11-27T19:38:43.127Z",
+      "details": {
+        "amountWei": "4000000000000000000"
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "allow_recipient",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "0xe544f32ad75e83f3395ceadbd0f7e25faace567c22acb6319caa714f1e2296e5",
+      "blockNumber": 10867121,
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "to": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "explorerUrl": "https://explore.qore.network/tx/0xe544f32ad75e83f3395ceadbd0f7e25faace567c22acb6319caa714f1e2296e5",
+      "timestamp": "2026-11-27T19:38:44.871Z"
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "spend",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "0xca9e1ebbabd367cdca267b52176159fb2d64bc51b894cd3edfee24d6b11b47c6",
+      "blockNumber": 10867123,
+      "from": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+      "to": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "explorerUrl": "https://explore.qore.network/tx/0xca9e1ebbabd367cdca267b52176159fb2d64bc51b894cd3edfee24d6b11b47c6",
+      "timestamp": "2026-11-27T19:38:47.482Z",
+      "details": {
+        "taskId": "0xd6a06414d14eed17380f9853ea20ec342f7630a6ad5ea1fce46217b9286eb674",
+        "instructionHash": "0x3ed80e28f679c221d3ffef6b2fe7fd89f13787e1c1c3e856c99dd7f68e3e08c0",
+        "recipient": "0x4c374a6Ba1e4484cbd3fBB0c2cDef2982c7DbB58",
+        "amountWei": "500000000000000000",
+        "spentTodayWei": "500000000000000000",
+        "txCountToday": 1,
+        "spendCount": 1,
+        "pqcVerifiedOnChain": true
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "agent_spend",
+      "mode": "testnet",
+      "status": "blocked",
+      "from": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+      "to": "0x4c374a6Ba1e4484cbd3fBB0c2cDef2982c7DbB58",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "reason": "INSTRUCTION_REUSED: this instruction was already executed by this runtime",
+      "timestamp": "2026-11-27T19:38:47.548Z",
+      "details": {
+        "taskId": "invoice-cloud-2026-11",
+        "amountWei": "500000000000000000",
+        "instructionHash": "0x3ed80e28f679c221d3ffef6b2fe7fd89f13787e1c1c3e856c99dd7f68e3e08c0",
+        "instructionDigest": "0x94aa0382791ed3845b19f67517a144b5084a4cc9750e44d0ba13cc89b0ad8290"
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "agent_spend",
+      "mode": "testnet",
+      "status": "blocked",
+      "from": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+      "to": "0x4c374a6Ba1e4484cbd3fBB0c2cDef2982c7DbB58",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "reason": "PER_TX_CAP: 2000000000000000000 wei exceeds the per-transaction cap of 1000000000000000000 wei",
+      "timestamp": "2026-11-27T19:38:47.874Z",
+      "details": {
+        "taskId": "invoice-over-cap",
+        "amountWei": "2000000000000000000",
+        "instructionHash": "0x7d318ac36aabf6989fb52658e5a9dfc7b6c1649ecfa954529f9483c9cd1d29c8",
+        "instructionDigest": "0x1f84560ee0a838608312f0fd75d44472a8d71a7b01d6dfb26a5c25da619fae7e",
+        "localDecision": {
+          "ok": false,
+          "code": "PER_TX_CAP",
+          "detail": "2000000000000000000 wei exceeds the per-transaction cap of 1000000000000000000 wei"
+        },
+        "chainDecision": {
+          "ok": false,
+          "code": "PER_TX_CAP",
+          "detail": "PER_TX_CAP"
+        },
+        "chainSimulation": {
+          "ok": false,
+          "code": "PER_TX_CAP",
+          "detail": "PER_TX_CAP",
+          "source": "chain"
+        }
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "pause",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "0x376e71c553ccffe12abe6c571f8fe5ce738eacbb991604f4e918d8265477b0a9",
+      "blockNumber": 10867125,
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "to": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "explorerUrl": "https://explore.qore.network/tx/0x376e71c553ccffe12abe6c571f8fe5ce738eacbb991604f4e918d8265477b0a9",
+      "timestamp": "2026-11-27T19:38:53.471Z"
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "agent_spend",
+      "mode": "testnet",
+      "status": "blocked",
+      "from": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+      "to": "0x4c374a6Ba1e4484cbd3fBB0c2cDef2982c7DbB58",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "reason": "PAUSED: the owner paused this policy",
+      "timestamp": "2026-11-27T19:38:54.040Z",
+      "details": {
+        "taskId": "invoice-while-paused",
+        "amountWei": "250000000000000000",
+        "instructionHash": "0xacbb17a1249ff8f26826028804739b6191ecbf3e21bf3e4d6b7a49f1742b9e0b",
+        "instructionDigest": "0x0e05d70b9a417a7bdfd5101c4089d43e95bc22d28b2dcc4c533ec5dbe74b1b61",
+        "localDecision": {
+          "ok": false,
+          "code": "PAUSED",
+          "detail": "the owner paused this policy"
+        },
+        "chainDecision": {
+          "ok": false,
+          "code": "PAUSED",
+          "detail": "PAUSED"
+        },
+        "chainSimulation": {
+          "ok": false,
+          "code": "PAUSED",
+          "detail": "PAUSED",
+          "source": "chain"
+        }
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "agent_spend",
+      "mode": "testnet",
+      "status": "refused",
+      "from": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "reason": "UNSIGNED: no signed owner instruction was supplied",
+      "timestamp": "2026-11-27T19:38:54.150Z",
+      "details": {
+        "authCode": "UNSIGNED",
+        "freeTextIgnored": true
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "agent_spend",
+      "mode": "testnet",
+      "status": "refused",
+      "from": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "reason": "MESSAGE_SIGNATURE_INVALID: CLASSICAL_SIGNATURE_INVALID",
+      "timestamp": "2026-11-27T19:38:54.184Z",
+      "details": {
+        "authCode": "MESSAGE_SIGNATURE_INVALID",
+        "signer": "qor1hz7le69n97vtnscerc2ujlm39nc7ertz5d2gkr",
+        "freeTextIgnored": false
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "agent_spend",
+      "mode": "testnet",
+      "status": "refused",
+      "from": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "reason": "EXPIRED: the instruction expired at 2026-11-27T17:39:54.185Z",
+      "timestamp": "2026-11-27T19:38:54.251Z",
+      "details": {
+        "authCode": "EXPIRED",
+        "signer": "qor1hz7le69n97vtnscerc2ujlm39nc7ertz5d2gkr",
+        "freeTextIgnored": false
+      }
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "kill",
+      "mode": "testnet",
+      "status": "success",
+      "txHash": "0x5b2a63245b2df0d837b92ae2c91ce89e53f904c307e37e4fac5ae273ffc3c2e3",
+      "blockNumber": 10867129,
+      "from": "0xb8BDfce8b32f98B9c3191e15C97f712cF1Ec8D62",
+      "to": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "explorerUrl": "https://explore.qore.network/tx/0x5b2a63245b2df0d837b92ae2c91ce89e53f904c307e37e4fac5ae273ffc3c2e3",
+      "timestamp": "2026-11-27T19:38:56.047Z"
+    },
+    {
+      "schema": "qoreguard/receipt/v1",
+      "action": "agent_spend",
+      "mode": "testnet",
+      "status": "blocked",
+      "from": "0x3bf9E2B5dC36f0E793696b53Dd06607a06A17D62",
+      "to": "0x4c374a6Ba1e4484cbd3fBB0c2cDef2982c7DbB58",
+      "chainId": "qorechain-diana",
+      "policy": "0x1f629820fed78b34e8ff4976a028430059e37874",
+      "reason": "KILLED: the owner permanently killed this policy",
+      "timestamp": "2026-11-27T19:38:56.444Z",
+      "details": {
+        "taskId": "invoice-after-kill",
+        "amountWei": "250000000000000000",
+        "instructionHash": "0x0cc4f39f084f3c2012bd5d71b81af7c9f0c69c166eb48e63e83ca08cda0be201",
+        "instructionDigest": "0xd804dce54e9d3ee8ec163ba6d7f5af2f64a37bd333b07ab509da55b462391017",
+        "localDecision": {
+          "ok": false,
+          "code": "KILLED",
+          "detail": "the owner permanently killed this policy"
+        },
+        "chainDecision": {
+          "ok": false,
+          "code": "KILLED",
+          "detail": "KILLED"
+        },
+        "chainSimulation": {
+          "ok": false,
+          "code": "KILLED",
+          "detail": "KILLED",
+          "source": "chain"
+        }
+      }
+    }
+  ]
+}

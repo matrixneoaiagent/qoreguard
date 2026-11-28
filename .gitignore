@@ -7,6 +7,8 @@ coverage/
 .env.*
 !.env.example
 demo/receipts/*.json
+# testnet evidence is published; local dry-run receipts stay untracked
+!demo/receipts/testnet-*.json
 !demo/receipts/.gitkeep
 *.log
 .DS_Store

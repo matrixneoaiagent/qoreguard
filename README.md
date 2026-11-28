@@ -12,6 +12,16 @@ QoreGuard gives an autonomous agent a scoped on-chain budget instead of a privat
 
 ---
 
+## Start here (judges)
+
+| In five minutes | Link or command | What you will see |
+|---|---|---|
+| 1. Watch the demo | [31-second video](https://matrixneoaiagent.github.io/qoreguard/video.html) | the deployed policy, the four testnet transactions and what the run proved |
+| 2. Check the chain | [On-chain evidence page](https://matrixneoaiagent.github.io/qoreguard/) | live `eth_getTransactionReceipt` checks and the decoded `pqcVerifiedOnChain=true` spend event |
+| 3. Run the tests | `npm ci && npm test` | 10 Hardhat + 30 Vitest tests, plus the pinned-API gate |
+| 4. Run the demo | `npm run demo:local` | the full scenario against the real Solidity, 13 receipts, no keys or funds |
+| 5. Read the mapping | [Requirement mapping](#build-before-q-day-requirement-mapping) | every category requirement → file, test and on-chain evidence |
+
 ## Live testnet deployment (2026-11-27)
 
 | Item | Value |
@@ -23,10 +33,17 @@ QoreGuard gives an autonomous agent a scoped on-chain budget instead of a privat
 | Valid spend | `0xca9e1ebbabd367cdca267b52176159fb2d64bc51b894cd3edfee24d6b11b47c6` |
 | Pause | `0x376e71c553ccffe12abe6c571f8fe5ce738eacbb991604f4e918d8265477b0a9` |
 | Kill | `0x5b2a63245b2df0d837b92ae2c91ce89e53f904c307e37e4fac5ae273ffc3c2e3` |
+| Video (0:31) | <https://matrixneoaiagent.github.io/qoreguard/video.html> |
+| On-chain evidence | <https://matrixneoaiagent.github.io/qoreguard/> |
 
-Full receipts: `demo/receipts/testnet-1795808336544.json`.
+> **State of the live policy.** The recorded run ends with the owner's `kill()`, so
+> `checkSpend` now returns `KILLED` — that is the intended end state, not a broken
+> deployment. The valid spend `0xca9e…` happened on the same contract before the
+> kill, and its `SpendExecuted` event carries `pqcVerifiedOnChain=true`.
 
-Explorer (unified account): https://explore.qore.network/address/0x1f629820fed78b34e8ff4976a028430059e37874 — the native explorer does not index EVM-lane tx hashes; verify them with `eth_getTransactionReceipt` on https://evm-testnet.qore.host.
+Full receipts: [`demo/receipts/testnet-1795808336544.json`](demo/receipts/testnet-1795808336544.json) — 21 receipts (14 success, 4 blocked, 3 refused).
+
+Explorer (unified account): https://explore.qore.network/address/0x1f629820fed78b34e8ff4976a028430059e37874 — **it opens on Mainnet, so press “Testnet” in the header first**; the native explorer does not index EVM-lane tx hashes. Verify any hash with `eth_getTransactionReceipt` on https://evm-testnet.qore.host, or open the [evidence page](https://matrixneoaiagent.github.io/qoreguard/) which does it for you.
 
 ## The problem
 
@@ -411,6 +428,11 @@ Coverage highlights:
 - **Agent:** allowed spend, over-cap block, pause block, kill block, prompt injection refusal, tamper refusal, wrong-agent refusal, expiry refusal, replay block.
 - **Hybrid signer:** real `EthNativeSigner` output verifies with QoreSign's `verifyHybridTx` for both the window message and the classical registration message.
 
+The testnet spend is not a mock: its on-chain `SpendExecuted` event decodes to
+`amount = 500000000000000000`, `spendCount = 1`, **`pqcVerifiedOnChain = true`**.
+That boolean is only set when the policy's `pqcKeyStatus(owner)` check passes and
+`pqcVerify(owner, signature, digest)` returns true inside the transaction.
+
 A local dry-run ends with:
 
 ```json
@@ -458,6 +480,14 @@ scripts/
   doctor.ts                    read-only testnet preflight
 assets/
   cover.svg / cover.png        16:9 submission cover
+docs/
+  index.html                   on-chain evidence page (live RPC checks)
+  video.html                   31-second demo player
+  demo.mp4                     the demo itself
+  cover.png                    video poster
+  SDK_NOTES.md                 verified SDK surface and the one adapter
+demo/receipts/
+  testnet-1795808336544.json   committed testnet evidence (21 receipts)
 ```
 
 ---
@@ -468,7 +498,7 @@ assets/
 2. **Mainnet precompiles.** `pqcVerify` / `pqcKeyStatus` are inactive on mainnet. The contract has `requireOnChainPqc=false` for that case; the agent still verifies the ML-DSA-87 layer off chain. Docs: <https://docs.qorechain.io/developer-guide/evm-precompiles#network-status>.
 3. **Native authenticator lane.** QoreChain's `x/abstractaccount` module (testnet-only) can link a hot agent key to the owner's account with spending rules. It is a useful complement, but QoreGuard keeps the EVM policy contract as the single enforcement point. A future adapter could use `MsgExecuteEVM` and skip the agent EVM window; it would need `linkAuthenticatorMsgs` and possession proofs. Docs: <https://docs.qorechain.io/sdk/guides/authenticators>.
 4. **No independent audit.** The contract is intentionally small, but this is a hackathon build. Get an external review before mainnet.
-5. **No UI.** The demo is a CLI plus JSON receipts; the video shows the explorer. A dashboard can read the same `SpendExecuted` events.
+5. **No UI.** The demo is a CLI plus JSON receipts; the 31-second video summarises the testnet run and links the transactions. A dashboard can read the same `SpendExecuted` events.
 
 The exact published APIs, the one adapter and the docs URL that resolves each limitation are recorded in [`docs/SDK_NOTES.md`](docs/SDK_NOTES.md).
 

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QoreGuard — on-chain evidence (QoreChain testnet)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="QoreGuard: post-quantum AI agent with on-chain spending limits. Live QoreChain testnet evidence, receipts and a 31-second demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c16'/%3E%3Crect x='7' y='7' width='18' height='18' rx='5' fill='none' stroke='%237db2ff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root{--bg:#0a0c16;--panel:#111528;--line:#223055;--text:#e8eefc;--muted:#93a7d8;--accent:#7db2ff;--ok:#5be3a6;--warn:#ffcc66}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:40px 24px 80px}
+  header{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}
+  .brand{display:flex;gap:12px;align-items:center;font-weight:700;letter-spacing:.04em}
+  .brand span{display:inline-block;width:26px;height:26px;border:2px solid var(--accent);border-radius:7px}
+  nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}
+  nav a:hover{color:var(--text)}
+  h1{font-size:40px;line-height:1.1;margin:10px 0 8px}
+  h2{font-size:22px;margin:38px 0 12px}
+  p{color:var(--muted);margin:0 0 16px}
+  .tag{color:var(--text);font-size:18px;max-width:760px}
+  .pill{display:inline-block;border:1px solid var(--line);background:#0f1426;color:var(--muted);border-radius:999px;padding:4px 10px;font-size:12px;margin:0 6px 6px 0}
+  .pill.ok{color:var(--ok);border-color:#1d5c43}
+  .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+  video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000;display:block}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  pre{background:#0b1020;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;color:#cfe0ff}
+  a{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  td.mono,span.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+  .status{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+  .status.ok{color:var(--ok)}
+  .status.bad{color:#ff7b7b}
+  .note{border-left:3px solid var(--warn);padding:10px 14px;background:#181528;border-radius:0 10px 10px 0;color:#e8d9b0;font-size:14px}
+  .btn{display:inline-block;background:var(--accent);color:#07101f;font-weight:700;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;font-size:14px}
+  .btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .links a{margin-right:14px;font-size:14px}
+  footer{margin-top:46px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  ul{color:var(--muted)} li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span></span>QOREGUARD</div>
+    <nav>
+      <a href="video.html">Demo video</a>
+      <a href="https://github.com/matrixneoaiagent/qoreguard">GitHub</a>
+      <a href="https://build.qorechain.io/p/qoreguard-2">Project page</a>
+    </nav>
+  </header>
+
+  <div class="pill ok">POST-QUANTUM AI AGENTS</div>
+  <div class="pill">QoreChain testnet · qorechain-diana · EVM 9800</div>
+  <div class="pill ok">10 Hardhat + 30 Vitest tests green</div>
+
+  <h1>An agent that can pay, but cannot drain the wallet.</h1>
+  <p class="tag">The owner signs each payment with secp256k1 + ML-DSA-87. A Solidity policy account enforces per-transaction, daily, count, recipient and expiry limits, and the agent's EVM key is confined to a scoped window that can only call the policy. This page is the live evidence from the testnet run.</p>
+
+  <div class="grid">
+    <div class="card">
+      <video controls playsinline poster="cover.png">
+        <source src="demo.mp4" type="video/mp4">
+        Your browser does not support the video tag. <a href="demo.mp4">Download the 31-second demo</a>.
+      </video>
+      <p style="margin:12px 0 0">31-second testnet demo · <a href="demo.mp4">direct MP4</a> · <a href="video.html">player page</a></p>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Verify it yourself</h2>
+      <p>The receipts below are read live from <span class="mono">evm-testnet.qore.host</span>. Press the button; no wallet or account is needed.</p>
+      <button class="btn" id="check">Check the on-chain receipts</button>
+      <p id="summary" style="margin:12px 0 0;font-size:13px"></p>
+      <p style="margin:12px 0 0;font-size:13px">Or run:</p>
+      <pre style="margin:8px 0 0">curl -s -X POST https://evm-testnet.qore.host \
+ -H 'Content-Type: application/json' \
+ --data '{"jsonrpc":"2.0","id":1,"method":"eth_getTransactionReceipt",
+          "params":["0xca9e1ebbabd367cdca267b52176159fb2d64bc51b894cd3edfee24d6b11b47c6"]}'</pre>
+    </div>
+  </div>
+
+  <h2>Live testnet deployment</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Value</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Policy contract</td><td class="mono">0x1f629820fed78b34e8ff4976a028430059e37874</td><td class="status" id="s-code">checking…</td></tr>
+      <tr><td>Deploy</td><td class="mono">0x7fc1c8311a15de49328cf3dd7d4fb7dd9fbe91287ca59cba0a1009af6b7b0d47</td><td class="status" data-tx="0x7fc1c8311a15de49328cf3dd7d4fb7dd9fbe91287ca59cba0a1009af6b7b0d47">checking…</td></tr>
+      <tr><td>Valid spend · 0.5 QOR</td><td class="mono">0xca9e1ebbabd367cdca267b52176159fb2d64bc51b894cd3edfee24d6b11b47c6</td><td class="status" data-tx="0xca9e1ebbabd367cdca267b52176159fb2d64bc51b894cd3edfee24d6b11b47c6">checking…</td></tr>
+      <tr><td>Pause</td><td class="mono">0x376e71c553ccffe12abe6c571f8fe5ce738eacbb991604f4e918d8265477b0a9</td><td class="status" data-tx="0x376e71c553ccffe12abe6c571f8fe5ce738eacbb991604f4e918d8265477b0a9">checking…</td></tr>
+      <tr><td>Kill</td><td class="mono">0x5b2a63245b2df0d837b92ae2c91ce89e53f904c307e37e4fac5ae273ffc3c2e3</td><td class="status" data-tx="0x5b2a63245b2df0d837b92ae2c91ce89e53f904c307e37e4fac5ae273ffc3c2e3">checking…</td></tr>
+      <tr><td>Owner scoped EVM window</td><td class="mono"><a href="https://explore.qore.network/tx/A804A733EB57E969046F1030C920BCB77105FB6AF7F6D1652EABFC3C5660EEE9">A804A733EB57E969046F1030C920BCB77105FB6AF7F6D1652EABFC3C5660EEE9</a></td><td class="status">native tx · code 0</td></tr>
+      <tr><td>Agent scoped EVM window</td><td class="mono"><a href="https://explore.qore.network/tx/1EE235F990FA523F5213AE949A30AA835FAFEAFB8CF9258B0367BC88E9E433C5">1EE235F990FA523F5213AE949A30AA835FAFEAFB8CF9258B0367BC88E9E433C5</a></td><td class="status">native tx · code 0</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="margin-top:16px">
+    <strong>Two things a first-time visitor should know.</strong>
+    The explorer opens on <em>Mainnet</em> and will show 0 QOR until you press <strong>Testnet</strong> in its header.
+    And the recorded run ends with the owner's <code>kill()</code>, so the policy now answers <code>KILLED</code> by design —
+    the spend transaction above is the proof that the same contract paid 0.5 QOR before the kill.
+  </div>
+
+  <h2>What the spend transaction proves</h2>
+  <p>The <code>SpendExecuted</code> event of the valid spend decodes to amount <span class="mono">500000000000000000</span> wei (0.5 QOR), <code>spendCount = 1</code>, and <strong><code>pqcVerifiedOnChain = true</code></strong> — the policy read the owner's registered ML-DSA-87 key with <code>pqcKeyStatus</code> and verified the compact spend digest with <code>pqcVerify</code> (precompile <span class="mono">0x…0a01</span>) inside the transaction.</p>
+  <p>The same run then blocked an over-cap 2 QOR spend (<code>PER_TX_CAP</code>), blocked the agent after <code>pause()</code> (<code>PAUSED</code>), refused unsigned, tampered and expired instructions locally, and blocked the agent forever after <code>kill()</code> (<code>KILLED</code>).</p>
+  <p>Beyond the contract: the owner's <code>MsgOpenEVMWindow</code> is hybrid-signature verified on chain (the explorer shows <em>quantum-safe · verified on-chain · ML-DSA-87 / FIPS 204</em>), with <code>allowed targets = ["0x1f62…7874"]</code>, 20 transactions and a bounded value.</p>
+
+  <h2>Reproduce locally in four commands</h2>
+  <pre>git clone https://github.com/matrixneoaiagent/qoreguard &amp;&amp; cd qoreguard
+npm ci
+npm test          # 10 Hardhat + 30 Vitest + pinned API gate
+npm run demo:local  # real Solidity on an in-process EVM, 13 receipts</pre>
+  <p>No testnet, keys or funds are needed for the local run. The testnet run and its 21 receipts are committed at <a href="https://github.com/matrixneoaiagent/qoreguard/blob/main/demo/receipts/testnet-1795808336544.json"><span class="mono">demo/receipts/testnet-1795808336544.json</span></a>.</p>
+
+  <h2>Judge-facing documents</h2>
+  <ul>
+    <li><a href="https://github.com/matrixneoaiagent/qoreguard#build-before-q-day-requirement-mapping">Requirement mapping</a> — every Post-Quantum AI Agents requirement → file, test and on-chain evidence.</li>
+    <li><a href="https://github.com/matrixneoaiagent/qoreguard/blob/main/AI_USAGE.md">AI_USAGE.md</a> — the AI-native workflow, generated work and human decisions (Best AI-Native Build entry).</li>
+    <li><a href="https://github.com/matrixneoaiagent/qoreguard/blob/main/SUBMISSION.md">SUBMISSION.md</a> — the exact project-form fields, addresses and receipts.</li>
+    <li><a href="https://github.com/matrixneoaiagent/qoreguard#security-model">Security model</a> — what QoreGuard protects against, and what it does not.</li>
+  </ul>
+
+  <footer>
+    QoreGuard · built for the QoreChain <strong>Build Before Q-Day</strong> fest, category Post-Quantum AI Agents.
+    Code MIT · testnet only · no mainnet funds.
+  </footer>
+</div>
+<script>
+const RPC = "https://evm-testnet.qore.host";
+async function rpc(method, params) {
+  const r = await fetch(RPC, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+  });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error.message || "rpc error");
+  return j.result;
+}
+async function checkReceipt(el) {
+  const h = el.dataset.tx;
+  try {
+    const r = await rpc("eth_getTransactionReceipt", [h]);
+    if (!r) { el.textContent = "no receipt"; el.className = "status bad"; return false; }
+    const ok = r.status === "0x1";
+    el.textContent = (ok ? "success" : "reverted") + " · block " + parseInt(r.blockNumber, 16);
+    el.className = "status " + (ok ? "ok" : "bad");
+    return ok;
+  } catch (e) {
+    el.textContent = "rpc error"; el.className = "status bad"; return false;
+  }
+}
+async function checkAll() {
+  const els = [...document.querySelectorAll("[data-tx]")];
+  const results = await Promise.all(els.map(checkReceipt));
+  const codeEl = document.getElementById("s-code");
+  try {
+    const code = await rpc("eth_getCode", ["0x1f629820fed78b34e8ff4976a028430059e37874", "latest"]);
+    const bytes = (code.length - 2) / 2;
+    codeEl.textContent = bytes + " bytes on chain";
+    codeEl.className = "status ok";
+  } catch (e) { codeEl.textContent = "rpc error"; codeEl.className = "status bad"; }
+  const ok = results.filter(Boolean).length;
+  document.getElementById("summary").textContent =
+    ok + " of " + results.length + " transactions confirmed on QoreChain testnet (chain id 9800).";
+}
+document.getElementById("check").addEventListener("click", checkAll);
+checkAll();
+</script>
+</body>
+</html>
